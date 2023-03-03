@@ -89,6 +89,22 @@ class CiscoVPNModel(FeatureTemplate):
     class Config:
         arbitrary_types_allowed = True
 ```
+
+Cisco VPN Interface Ethernet:
+```python
+class CiscoVpnInterfaceEthernetModel(FeatureTemplate):
+    payload_path: ClassVar[Path] = Path(__file__).parent / "feature/cisco_vpn_interface_ethernet.json.j2"
+    interface_name: InterfaceType
+    shutdown: Optional[bool]
+    type_address: TypeAddress = TypeAddress.STATIC
+    ip: Optional[str]
+    tunnel: Optional[Tunnel]
+    mtu: Optional[int]
+    autonegotiate: Optional[bool]
+
+    class Config:
+        arbitrary_types_allowed = True
+```
 ## Usage Example
 
 `session` is vManageSession created by `create_vManageSession` factory method.
@@ -211,13 +227,36 @@ vpn0_ipv6route = CiscoVPNModel(
 )
 template_api.create_feature_template(vpn0_ipv6route)
 ```
-
+Cisco VPN Interface Ethernet:
+1. Create template
+```python
+template_api = TemplatesAPI(session)
+encapsulation = [
+  Encapsulation(EncapType.GRE),
+  Encapsulation(EncapType.IPSEC, preference=1, weight=1),
+]
+tunnel = Tunnel(
+  color=ColorType.GOLD,
+  all=True,
+  bgp=True,
+  encapsulation=encapsulation
+)
+vpn_interface = CiscoVpnInterfaceEthernetModel(
+  name = "test",
+  description = "test",
+  interface_name = InterfaceType.ETHERNET,
+  type_address = TypeAddress.DYNAMIC,
+  tunnel=tunnel
+)
+template_api.create_feature_template(vpn_interface)
+```
 - - -
 # The scope of the project
 Current implementation includes four feature templtes:
 - AAA
 - System
 - Cisco VPN
+- Cisco VPN Interface Ethernet
 - Tenant
 
 Only the most essential endpoints are implemented, like:
@@ -240,9 +279,13 @@ Only the most essential endpoints are implemented, like:
 - Mapping
 - DNS
 - CiscoVPNModel
+- Encapsulation
+- Tunnel
+- CiscoVpnInterfaceEthernetModel
 ### Enums
 - DevicelModel
 - vManageVersion
-
-## Software diagram
-![Device Template](TemplateAPI.drawio.png "Device Template")
+- InterfaceType
+- TypeAddress
+- ColorType
+- EncapType
