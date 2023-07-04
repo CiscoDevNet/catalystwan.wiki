@@ -1,8 +1,5 @@
 # Device Templates
 
-## Owners:
-- Kamil Gorski
-
 Device templates allow you to save a device configuration, apply it to one or more devices, and reuse the same configuration over and over again. There are two template types:
 - Feature template
 - CLI template
@@ -10,23 +7,30 @@ Device templates allow you to save a device configuration, apply it to one or mo
 Templates are available in vManage under Configuration -> Templates tab.
 
 ## User stories / suppported features
-1. Creating CLI template &#9745;
-2. Creating Feature template &#9745;
-3. Creating Device template via CLI & Feature template &#9744;
-4. Attaching template onto device &#9745;
-5. Editing Feature Template &#9744;
-6. View Feature Template &#9745;
-7. Delete Feature Template &#9744;
-8. View Device Templates attached to a Feature Template &#9744;
-9. View Devices attached to a Device Template &#9744;
-10. Translating CLI templates into feature templates ** NEW ** &#9744;
-11. Copying Feature Template on every tenant &#9744;
-12. Export into CSV format &#9744;
-13. Perform pararell template operations like: ** NEW in API ** &#9744;
+
+| | Device Template| Feature Template| CLI Template 
+| ------------- | ------------- | ------------- | -------------
+| Create  | - | - | - | -
+| View    | - | - | - | -
+| Edit    | - | - | - | -
+| Delete  | - | - | - | -
+
+&#9745;
+
+1. Creating Device template via CLI & Feature template &#9744;
+2. Attaching template onto device &#9744;
+3. View Device Templates attached to a Feature Template &#9744;
+4. View Devices attached to a Device Template &#9744;
+5. Translating CLI templates into feature templates **NEW** &#9744;
+6. Translating Feature Template into CLI Template &#9744;
+7. Export into CSV format &#9744;
+8. Perform pararell template operations like: ** NEW in API ** &#9744;
 - Attaching
 - Detaching
 - Editing
-
+- Creating
+- Deleting
+- Editing
 
 ## Links
 [Configure Devices](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/vedge-20-x/systems-interfaces-book/configure-devices.html)
