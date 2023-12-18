@@ -1,4 +1,4 @@
-### API:
+# API
 Policy API is implemented in `PolicyAPI` class in `vmngclient/api/policy_api.py`
 After `vManageSession` is created `PolicyAPI` is also automatically instantiated in api container instance variable.
 
@@ -16,7 +16,7 @@ class PolicyAPI:
         ...
 ```
 `PolicyAPI` aggregates all methods needed to create, get, edit, delete policies on remote - as well as for policy building blocks (`Lists` and `Definitions`)
-### Item Models:
+# Item Models
 Diagram below presents generalised relationships between policy configuration items.
 ![policy2 drawio (1)](https://github.com/CiscoDevNet/vManage-client/assets/116343782/aa1eea5d-c088-4f63-951f-c827f0bdfdf6)
 
@@ -31,12 +31,12 @@ vmngclient.model.policy.lists
 Models are equipped with builder-like helper methods to add sub-components in sequential manner.
 
 
-# Description of changes:
-## **To run all examples below PRE-RELEASE needed**
+# Examples
+**To run all examples below PRE-RELEASE needed**
 ```bash
 pip install vmngclient==0.20.0.dev0
 ```
-## Standalone Usage Example:
+## Standalone Usage Example
 This example implements workflow based on [Forwarding and QoS Configuration Guide for vEdge Routers, Cisco SD-WAN Release 20](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/vEdge-20-x/qos-book/forwarding-qos.html#Cisco_Concept.dita_aa3e0d07-462e-463f-8f45-681f38f61ab0)
 
 Source code can be found in examples directory:
@@ -46,7 +46,7 @@ To run example provide (url, port, username, password) to reachable vmanage inst
 ```bash
 python examples/policy_forwarding_qos.py 127.0.0.1 433 admin p4s$w0rD
 ```
-## Other Usage Examples:
+## Other Usage Examples
 Make sure that each of examples below are inside `with` block after `session` is created, `api` variable contains `PolicyAPI` instance and `protocol_map` variable contains map obtained from remote:
 ```python
 from vmngclient.session import create_vManageSession
@@ -55,7 +55,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
     api = session.api.policy
     protocol_map = api.get_protocol_map()
 ```
-### Localized Policy Example:
+### Localized Policy Example
 ```python
     from vmngclient.model.policy.localized import LocalizedPolicy
     from vmngclient.model.policy.definitions.qos_map import QoSMap
@@ -90,7 +90,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
     api.lists.delete(ClassMapList, class_map_id)
 ```
 
-### Security Policy Example:
+### Security Policy Example
 ```python
     from ipaddress import IPv4Network
     from vmngclient.model.policy.security import SecurityPolicy
@@ -171,7 +171,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
     api.lists.delete(SiteList, site_list_id)
     api.lists.delete(VPNList, vpn_list_id)
  ```
- # Implementation Status (45%)
+# Implementation Status
 ## Policies
 - [x] CentralizedPolicy
 - [x] LocalizedPolicy
