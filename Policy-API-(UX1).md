@@ -32,9 +32,9 @@ Models are equipped with builder-like helper methods to add sub-components in se
 
 
 # Examples
-**To run all examples below PRE-RELEASE needed**
+**To run all examples below vmngclient version 0.21.0 or greater is required**
 ```bash
-pip install vmngclient==0.20.0.dev0
+pip install "vmngclient>=0.21"
 ```
 ## Standalone Usage Example
 This example implements workflow based on [Forwarding and QoS Configuration Guide for vEdge Routers, Cisco SD-WAN Release 20](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/vEdge-20-x/qos-book/forwarding-qos.html#Cisco_Concept.dita_aa3e0d07-462e-463f-8f45-681f38f61ab0)
