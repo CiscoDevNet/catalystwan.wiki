@@ -40,7 +40,7 @@ pip install vmngclient==0.20.0.dev0
 This example implements workflow based on [Forwarding and QoS Configuration Guide for vEdge Routers, Cisco SD-WAN Release 20](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/vEdge-20-x/qos-book/forwarding-qos.html#Cisco_Concept.dita_aa3e0d07-462e-463f-8f45-681f38f61ab0)
 
 Source code can be found in examples directory:
-[examples/policy_forwarding_qos.py](https://github.com/CiscoDevNet/vManage-client/blob/871ef58e5dc973c1db99bbbe45e64d2a2c1c10b1/examples/policy_forwarding_qos.py)
+[examples/policy_forwarding_qos.py](https://github.com/CiscoDevNet/vManage-client/blob/main/examples/policy_forwarding_qos.py)
 
 To run example provide (url, port, username, password) to reachable vmanage instance as command line arguments:
 ```bash
