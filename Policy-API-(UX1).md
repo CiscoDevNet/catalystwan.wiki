@@ -235,7 +235,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 - [ ] PrefixForAllTypesOfLists
 - [x] PrefixList
 - [x] ProtocolNameList
-- [ ] RegionList
+- [x] RegionList
 - [x] SLAClassList
 - [ ] ScalableGroupTagList
 - [x] SiteList
