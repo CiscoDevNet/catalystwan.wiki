@@ -24,7 +24,6 @@ Diagram below presents generalised relationships between policy configuration it
 ```
 vmngclient.model.policy.centralized
 vmngclient.model.policy.localized
-vmngclient.model.policy.centralized
 vmngclient.model.policy.definitions
 vmngclient.model.policy.lists
 ```
