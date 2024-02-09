@@ -1,6 +1,6 @@
 # API
 Policy API is implemented in `PolicyAPI` class in `catalystwan/api/policy_api.py`
-After `vManageSession` is created `PolicyAPI` is also automatically instantiated in api container instance variable.
+After `ManagerSession` is created `PolicyAPI` is also automatically instantiated in api container instance variable.
 
 ```python
 class PolicyAPI:
@@ -45,9 +45,9 @@ python examples/policy_forwarding_qos.py 127.0.0.1 433 admin p4s$w0rD
 ## Other Usage Examples
 Make sure that each of examples below are inside `with` block after `session` is created, `api` variable contains `PolicyAPI` instance and `protocol_map` variable contains map obtained from remote:
 ```python
-from vmngclient.session import create_vManageSession
+from catalystwan.session import create_manager_session
 
-with create_vManageSession(url="127.0.0.1", username="admin", password="") as session:
+with create_manager_session(url="127.0.0.1", username="admin", password="") as session:
     api = session.api.policy
     protocol_map = api.get_protocol_map()
 ```
