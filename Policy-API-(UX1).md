@@ -1,5 +1,5 @@
 # API
-Policy API is implemented in `PolicyAPI` class in `vmngclient/api/policy_api.py`
+Policy API is implemented in `PolicyAPI` class in `catalystwan/api/policy_api.py`
 After `vManageSession` is created `PolicyAPI` is also automatically instantiated in api container instance variable.
 
 ```python
@@ -22,10 +22,7 @@ Diagram below presents generalised relationships between policy configuration it
 
 [Pydantic](https://docs.pydantic.dev/latest/) models which are used as payloads for creating configuration items on remote can be found in modules:
 ```
-vmngclient.model.policy.centralized
-vmngclient.model.policy.localized
-vmngclient.model.policy.definitions
-vmngclient.model.policy.lists
+catalystwan.models.policy
 ```
 Models are equipped with builder-like helper methods to add sub-components in sequential manner.
 
@@ -56,9 +53,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 ```
 ### Localized Policy Example
 ```python
-    from vmngclient.model.policy.localized import LocalizedPolicy
-    from vmngclient.model.policy.definitions.qos_map import QoSMap
-    from vmngclient.model.policy.lists import ClassMapList
+    from catalystwan.models.policy import LocalizedPolicy, QoSMap, ClassMapList
 
     # define forwarding class
     class_map = ClassMapList(name="ClassMapExample-1")
@@ -92,9 +87,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 ### Security Policy Example
 ```python
     from ipaddress import IPv4Network
-    from vmngclient.model.policy.security import SecurityPolicy
-    from vmngclient.model.policy.definitions.zone_based_firewall import ZoneBasedFWPolicy
-    from vmngclient.model.policy.lists import ZoneList
+    from catalystwan.models.policy import SecurityPolicy, ZoneBasedFWPolicy, ZoneList
 
     # define zone list
     zone_list = ZoneList(name="ZoneList-Example-1")
@@ -133,9 +126,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 ### Centralized Policy Example
 ```python
     from ipaddress import IPv4Network
-    from vmngclient.model.policy.centralized import CentralizedPolicy
-    from vmngclient.model.policy.definitions.traffic_data import TrafficDataPolicy
-    from vmngclient.model.policy.lists import SiteList, VPNList
+    from catalystwan.models.policy import CentralizedPolicy, TrafficDataPolicy, SiteList, VPNList
 
     # define site list
     site_list = SiteList(name="SiteListExample-1")
