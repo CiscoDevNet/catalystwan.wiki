@@ -178,19 +178,19 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 ## Policy Definitions
 - [ ] AdvancedInspectionProfile
 - [ ] AMP
-- [ ] AccessList
+- [x] AccessList
 - [ ] AppRoute
 - [ ] Cflowd
-- [ ] Control
+- [x] Control
 - [x] TrafficData
-- [ ] DeviceAccess
+- [x] DeviceAccess
 - [ ] DialPeer
 - [ ] FXOPort
 - [ ] FXSDIDPort
 - [ ] FXSPort
-- [ ] HubAndSpoke
-- [ ] IPv6Access
-- [ ] IPv6DeviceAccess
+- [x] HubAndSpoke
+- [x] IPv6Access
+- [x] IPv6DeviceAccess
 - [ ] IntrusionPrevention
 - [ ] LocalDomain
 - [ ] Mesh
@@ -199,7 +199,7 @@ with create_vManageSession(url="127.0.0.1", username="admin", password="") as se
 - [x] RewriteRule
 - [ ] URLFiltering
 - [ ] VEdgeRoute
-- [ ] VPNMembershipGroup
+- [x] VPNMembershipGroup
 - [ ] VPNQosMap
 - [x] ZoneBasedFirewall
 - [x] RuleSet
