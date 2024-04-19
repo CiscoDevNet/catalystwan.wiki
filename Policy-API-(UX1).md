@@ -142,13 +142,13 @@ with create_manager_session(url="127.0.0.1", username="admin", password="") as s
     traffic_policy = TrafficDataPolicy(name="TrafficDataPolicyExample-1")
     seq_1 = traffic_policy.add_ipv4_sequence(name="SequenceExample-1")
     seq_1.match_destination_ip([IPv4Network("10.73.0.0/16")])
-    seq_1.add_count_action("CounterExample")
+    seq_1.associate_count_action("CounterExample")
     traffic_policy_id = api.definitions.create(traffic_policy)  # push on remote
 
     # define centralized policy
     cntrl_pol = CentralizedPolicy(policy_name="CentralizedPolicyExmaple-1")
     app_1 = cntrl_pol.add_traffic_data_policy(traffic_policy_id)
-    app_1.apply([site_list_id], [vpn_list_id])
+    app_1.assign_to([vpn_list_id], "all", site_lists=[site_list_id])
     cntrl_pol_id = api.centralized.create(cntrl_pol)  # push on remote
 
     # obtain created policy info
@@ -161,6 +161,13 @@ with create_manager_session(url="127.0.0.1", username="admin", password="") as s
     api.lists.delete(SiteList, site_list_id)
     api.lists.delete(VPNList, vpn_list_id)
  ```
+### Centralized CLI Policy Example
+```python
+    cli_config = "<...>"
+    cli_policy = CentralizedPolicy(policy_name="my-policy-cli", policy_type="cli", policy_definition=cli_config)
+    api.centralized.create(cli_policy)  # push on remote
+```
+
 # Implementation Status
 ## Policies
 - [x] CentralizedPolicy
